@@ -1,0 +1,66 @@
+# Travis CI pipeline for Astro + Starlight
+# Docs: https://docs.travis-ci.com/
+
+language: node_js
+
+os:
+  - linux
+
+branches:
+  only:
+    - main
+    - master
+    - develop
+
+cache:
+  npm: true
+  directories:
+    - node_modules
+
+stages:
+  - name: test
+  - name: deploy
+    if: branch = main OR branch = master
+
+install:
+  - npm ci
+
+jobs:
+  include:
+    - stage: test
+      name: "Build (Node 20)"
+      node_js: "20"
+      script:
+        - npm run ci
+
+    - stage: test
+      name: "Build (Node 22)"
+      node_js: "22"
+      script:
+        - npm run ci
+
+    - stage: test
+      name: "Verify build output"
+      node_js: "22"
+      script:
+        - npm run ci
+        - npm run verify
+
+    - stage: deploy
+      name: "Deploy to GitHub Pages"
+      node_js: "22"
+      script:
+        - npm run ci
+      deploy:
+        provider: pages
+        skip_cleanup: true
+        local_dir: dist
+        github_token: $GITHUB_TOKEN
+        keep_history: true
+        on:
+          branch: main
+
+notifications:
+  email:
+    on_success: never
+    on_failure: always

@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Blog CMS Admin</title>
+	<style>
+		:root {
+			color-scheme: light dark;
+			--bg: #0f172a;
+			--panel: #1e293b;
+			--border: #334155;
+			--text: #f8fafc;
+			--muted: #94a3b8;
+			--accent: #6366f1;
+			--danger: #ef4444;
+			--success: #22c55e;
+		}
+
+		* { box-sizing: border-box; }
+
+		body {
+			margin: 0;
+			font-family: system-ui, sans-serif;
+			background: var(--bg);
+			color: var(--text);
+			min-height: 100vh;
+		}
+
+		header {
+			padding: 1rem 1.5rem;
+			border-bottom: 1px solid var(--border);
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			gap: 1rem;
+			flex-wrap: wrap;
+		}
+
+		header h1 { margin: 0; font-size: 1.25rem; }
+
+		main {
+			display: grid;
+			grid-template-columns: 320px 1fr;
+			min-height: calc(100vh - 65px);
+		}
+
+		aside, .editor {
+			padding: 1rem;
+		}
+
+		aside {
+			border-right: 1px solid var(--border);
+			overflow: auto;
+		}
+
+		label {
+			display: block;
+			font-size: 0.85rem;
+			color: var(--muted);
+			margin-bottom: 0.35rem;
+		}
+
+		input, select, textarea, button {
+			font: inherit;
+		}
+
+		input, select, textarea {
+			width: 100%;
+			padding: 0.65rem 0.75rem;
+			border: 1px solid var(--border);
+			border-radius: 8px;
+			background: var(--panel);
+			color: var(--text);
+		}
+
+		textarea { min-height: 260px; resize: vertical; line-height: 1.5; }
+
+		button {
+			border: 0;
+			border-radius: 8px;
+			padding: 0.65rem 1rem;
+			cursor: pointer;
+			background: var(--accent);
+			color: white;
+		}
+
+		button.secondary { background: var(--panel); border: 1px solid var(--border); color: var(--text); }
+		button.danger { background: var(--danger); }
+
+		.toolbar, .actions, .filters, .auth-row {
+			display: flex;
+			gap: 0.5rem;
+			flex-wrap: wrap;
+			align-items: end;
+		}
+
+		.auth-row { margin-bottom: 1rem; }
+		.auth-row input { flex: 1; min-width: 180px; }
+
+		.filters { margin-bottom: 1rem; }
+		.filters select { max-width: 160px; }
+
+		.item {
+			padding: 0.75rem;
+			border: 1px solid var(--border);
+			border-radius: 8px;
+			margin-bottom: 0.5rem;
+			cursor: pointer;
+			background: var(--panel);
+		}
+
+		.item.active { border-color: var(--accent); }
+		.item h3 { margin: 0 0 0.25rem; font-size: 0.95rem; }
+		.item p { margin: 0; color: var(--muted); font-size: 0.8rem; }
+
+		.grid {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 0.75rem;
+			margin-bottom: 0.75rem;
+		}
+
+		.grid .full { grid-column: 1 / -1; }
+
+		.status {
+			padding: 0.75rem 1rem;
+			border-bottom: 1px solid var(--border);
+			font-size: 0.9rem;
+		}
+
+		.status.success { color: var(--success); }
+		.status.error { color: var(--danger); }
+
+		@media (max-width: 900px) {
+			main { grid-template-columns: 1fr; }
+			aside { border-right: 0; border-bottom: 1px solid var(--border); }
+		}
+	</style>
+</head>
+<body>
+	<header>
+		<h1>Blog CMS Admin</h1>
+		<div class="toolbar">
+			<button type="button" id="newBtn">+ New page</button>
+			<button type="button" class="secondary" id="refreshBtn">Refresh</button>
+		</div>
+	</header>
+
+	<div id="status" class="status" hidden></div>
+
+	<main>
+		<aside>
+			<div class="auth-row">
+				<div style="flex:1">
+					<label for="apiKey">Admin API key</label>
+					<input id="apiKey" type="password" placeholder="x-api-key value" />
+				</div>
+				<button type="button" class="secondary" id="saveKeyBtn">Save</button>
+			</div>
+
+			<div class="filters">
+				<label for="sectionFilter">Section</label>
+				<select id="sectionFilter">
+					<option value="">All sections</option>
+					<option value="home">Home</option>
+					<option value="guides">Guides</option>
+					<option value="reference">Reference</option>
+					<option value="blog">Blog</option>
+				</select>
+			</div>
+
+			<div id="list"></div>
+		</aside>
+
+		<section class="editor">
+			<form id="form">
+				<div class="grid">
+					<div>
+						<label for="section">Section</label>
+						<select id="section" required>
+							<option value="guides">Guides</option>
+							<option value="reference">Reference</option>
+							<option value="blog">Blog</option>
+							<option value="home">Home</option>
+						</select>
+					</div>
+					<div>
+						<label for="slug">Slug</label>
+						<input id="slug" placeholder="example-post" />
+					</div>
+					<div class="full">
+						<label for="title">Title</label>
+						<input id="title" required />
+					</div>
+					<div class="full">
+						<label for="description">Description</label>
+						<input id="description" />
+					</div>
+					<div>
+						<label for="template">Template</label>
+						<select id="template">
+							<option value="doc">doc</option>
+							<option value="splash">splash</option>
+						</select>
+					</div>
+					<div class="full">
+						<label for="body">Body (Markdown)</label>
+						<textarea id="body" required></textarea>
+					</div>
+				</div>
+
+				<div class="actions">
+					<button type="submit" id="saveBtn">Save</button>
+					<button type="button" class="danger" id="deleteBtn">Delete</button>
+					<button type="button" class="secondary" id="clearBtn">Clear form</button>
+				</div>
+			</form>
+		</section>
+	</main>
+
+	<script>
+		const state = {
+			items: [],
+			selected: null,
+			mode: 'create',
+		};
+
+		const els = {
+			status: document.getElementById('status'),
+			list: document.getElementById('list'),
+			form: document.getElementById('form'),
+			sectionFilter: document.getElementById('sectionFilter'),
+			apiKey: document.getElementById('apiKey'),
+			section: document.getElementById('section'),
+			slug: document.getElementById('slug'),
+			title: document.getElementById('title'),
+			description: document.getElementById('description'),
+			template: document.getElementById('template'),
+			body: document.getElementById('body'),
+		};
+
+		function getApiKey() {
+			return localStorage.getItem('cmsApiKey') || '';
+		}
+
+		function setStatus(message, type = '') {
+			els.status.hidden = !message;
+			els.status.textContent = message;
+			els.status.className = `status ${type}`.trim();
+		}
+
+		async function api(path, options = {}) {
+			const headers = {
+				'Content-Type': 'application/json',
+				...(options.headers || {}),
+			};
+
+			const key = getApiKey();
+			if (key) headers['x-api-key'] = key;
+
+			const response = await fetch(path, { ...options, headers });
+			const data = await response.json().catch(() => ({}));
+
+			if (!response.ok) {
+				throw new Error(data.message || `Request failed (${response.status})`);
+			}
+
+			return data;
+		}
+
+		function renderList() {
+			const filter = els.sectionFilter.value;
+			const items = filter ? state.items.filter((item) => item.section === filter) : state.items;
+
+			if (!items.length) {
+				els.list.innerHTML = '<p style="color:#94a3b8">No content found.</p>';
+				return;
+			}
+
+			els.list.innerHTML = items
+				.map(
+					(item) => `
+						<article class="item ${state.selected?.section === item.section && state.selected?.slug === item.slug ? 'active' : ''}"
+							data-section="${item.section}" data-slug="${item.slug}">
+							<h3>${item.title}</h3>
+							<p>${item.section} / ${item.slug}</p>
+						</article>
+					`,
+				)
+				.join('');
+
+			els.list.querySelectorAll('.item').forEach((node) => {
+				node.addEventListener('click', () => loadItem(node.dataset.section, node.dataset.slug));
+			});
+		}
+
+		async function loadItems() {
+			const data = await api('/api/content');
+			state.items = data.items;
+			renderList();
+		}
+
+		function fillForm(item) {
+			els.section.value = item.section;
+			els.slug.value = item.slug;
+			els.slug.disabled = item.section === 'home';
+			els.title.value = item.title || '';
+			els.description.value = item.description || '';
+			els.template.value = item.template || 'doc';
+			els.body.value = item.body || '';
+		}
+
+		function clearForm() {
+			state.selected = null;
+			state.mode = 'create';
+			els.form.reset();
+			els.section.value = 'guides';
+			els.slug.disabled = false;
+			document.getElementById('deleteBtn').disabled = true;
+			renderList();
+		}
+
+		async function loadItem(section, slug) {
+			const item = await api(`/api/content/sections/${section}/${slug}`);
+			state.selected = { section, slug };
+			state.mode = 'edit';
+			fillForm(item);
+			document.getElementById('deleteBtn').disabled = section === 'home';
+			renderList();
+			setStatus(`Editing ${section}/${slug}`, 'success');
+		}
+
+		async function saveItem(event) {
+			event.preventDefault();
+
+			const payload = {
+				title: els.title.value.trim(),
+				description: els.description.value.trim(),
+				body: els.body.value,
+				template: els.template.value,
+			};
+
+			const section = els.section.value;
+			const slug = els.slug.value.trim();
+
+			try {
+				if (state.mode === 'edit' && state.selected) {
+					await api(`/api/content/sections/${state.selected.section}/${state.selected.slug}`, {
+						method: 'PUT',
+						body: JSON.stringify(payload),
+					});
+					setStatus('Content updated successfully.', 'success');
+				} else {
+					if (slug) payload.slug = slug;
+					await api(`/api/content/sections/${section}`, {
+						method: 'POST',
+						body: JSON.stringify(payload),
+					});
+					setStatus('Content created successfully.', 'success');
+				}
+
+				await loadItems();
+				clearForm();
+			} catch (error) {
+				setStatus(error.message, 'error');
+			}
+		}
+
+		async function deleteItem() {
+			if (!state.selected || state.selected.section === 'home') return;
+
+			const confirmed = confirm(`Delete ${state.selected.section}/${state.selected.slug}?`);
+			if (!confirmed) return;
+
+			try {
+				await api(`/api/content/sections/${state.selected.section}/${state.selected.slug}`, {
+					method: 'DELETE',
+				});
+				setStatus('Content deleted.', 'success');
+				await loadItems();
+				clearForm();
+			} catch (error) {
+				setStatus(error.message, 'error');
+			}
+		}
+
+		document.getElementById('saveKeyBtn').addEventListener('click', () => {
+			localStorage.setItem('cmsApiKey', els.apiKey.value.trim());
+			setStatus('API key saved in browser.', 'success');
+		});
+
+		document.getElementById('refreshBtn').addEventListener('click', async () => {
+			try {
+				await loadItems();
+				setStatus('Content list refreshed.', 'success');
+			} catch (error) {
+				setStatus(error.message, 'error');
+			}
+		});
+
+		document.getElementById('newBtn').addEventListener('click', clearForm);
+		document.getElementById('clearBtn').addEventListener('click', clearForm);
+		document.getElementById('deleteBtn').addEventListener('click', deleteItem);
+		els.sectionFilter.addEventListener('change', renderList);
+		els.section.addEventListener('change', () => {
+			els.slug.disabled = els.section.value === 'home';
+			if (els.section.value === 'home') els.slug.value = 'index';
+		});
+		els.form.addEventListener('submit', saveItem);
+
+		els.apiKey.value = getApiKey();
+		clearForm();
+		loadItems().catch((error) => setStatus(error.message, 'error'));
+	</script>
+</body>
+</html>

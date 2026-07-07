@@ -1,0 +1,31 @@
+{
+  "name": "blog",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "cms": "node server/index.js",
+    "dev:all": "concurrently \"npm run dev\" \"npm run cms\"",
+    "ci": "astro build",
+    "verify": "node scripts/verify-build.mjs",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.41.1",
+    "astro": "^7.0.2",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "gray-matter": "^4.0.3",
+    "sharp": "^0.34.5"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.3"
+  }
+}
