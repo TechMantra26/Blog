@@ -1,0 +1,36 @@
+---
+import BaseHead from "../components/BaseHead.astro";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import { SITE_DESCRIPTION, SITE_TITLE } from "../consts";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+  </head>
+  <body>
+    <Header />
+    <main>
+      <h1>InstaByte</h1>
+      <!-- <p>
+        Welcome to the official <a href="https://astro.build/">Astro</a> blog starter
+        template. This template serves as a lightweight, minimally-styled starting
+        point for anyone looking to build a personal website, blog, or portfolio with
+        Astro.
+      </p> -->
+      <p>
+        Become a better engineer in 5 minutes. Join 120,000+ engineers and get a
+        free weekly email with coding challenges, system design articles and
+        tech news.
+      </p>
+      <p>Here are a few ideas on how to get started with the template:</p>
+      <div>
+        <input type="text" placeholder="Enter your email" />
+        <button>Subscribe for Free</button>
+      </div>
+    </main>
+    <Footer />
+  </body>
+</html>
