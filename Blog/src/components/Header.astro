@@ -2,10 +2,18 @@
 import HeaderLink from "./HeaderLink.astro";
 ---
 
+<style>
+  .navbar {
+    display: flex;
+    gap: 0px;
+  }
+</style>
 <header>
-  <nav>
-    <HeaderLink href="/" class="nav-link">Home</HeaderLink>
+  <nav class="navbar">
+    <HeaderLink href="/Home" class="nav-link">Home</HeaderLink>
     <HeaderLink href="/about" class="nav-link">About</HeaderLink>
     <HeaderLink href="/contact" class="nav-link">Contact</HeaderLink>
+    <HeaderLink href="Blog" class="nav-link">Blog</HeaderLink>
   </nav>
+  <div></div>
 </header>

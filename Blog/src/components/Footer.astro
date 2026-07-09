@@ -1,0 +1,221 @@
+---
+const today = new Date();
+---
+
+<link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+    crossorigin="anonymous"
+/>
+
+<style>
+    body {
+        background: #222;
+    }
+    .footer-cont {
+        background: #222;
+        color: #fff;
+        padding: 70px 8%;
+    }
+
+    .footer-container {
+        display: flex;
+        justify-content: space-between;
+        gap: 80px;
+        flex-wrap: wrap;
+    }
+    .footer-left {
+        flex: 1;
+        min-width: 280px;
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 30px;
+    }
+
+    .logo i {
+        font-size: 30px;
+        color: #61e9d4;
+    }
+
+    .logo h2 {
+        font-size: 30px;
+        font-weight: 700;
+    }
+
+    .footer-left p {
+        font-size: 20px;
+        line-height: 1.5;
+        color: #f1f1f1;
+        max-width: 520px;
+    }
+
+    .copyright {
+        margin-top: 20px;
+        font-size: 15px !important;
+    }
+
+    /* Center */
+
+    .footer-center {
+        flex: 0.6;
+        min-width: 120px;
+    }
+
+    .footer-center h3 {
+        font-size: 20px;
+        margin-bottom: 10px;
+    }
+
+    .footer-center a {
+        display: block;
+        text-decoration: none;
+        color: #fff;
+        font-size: 20px;
+    }
+
+    .footer-center a:hover {
+        color: #fff;
+    }
+
+    /* Right */
+
+    .footer-right {
+        flex: 1;
+        min-width: 360px;
+    }
+
+    /* Subscribe */
+
+    .subscribe-box {
+        display: flex;
+        overflow: hidden;
+        border: 2px solid #61e9d4;
+        border-radius: 12px;
+        width: 100%;
+        height: 60px !important;
+        max-width: 520px;
+    }
+
+    .subscribe-box input {
+        flex: 1;
+        border: none;
+        outline: none;
+        padding: 12px;
+        font-size: 20px;
+    }
+
+    .subscribe-box button {
+        border: none;
+        background: #61e9d4;
+        padding: 0 35px;
+        cursor: pointer;
+        font-size: 20px;
+        font-weight: 600;
+    }
+
+    /* Social */
+
+    .social-icons {
+        display: flex;
+        gap: 22px;
+        margin-top: 40px;
+    }
+
+    .social-icons a {
+        width: 30px;
+        height: 30px;
+        background: #fff;
+        color: #222;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-decoration: none;
+        font-size: 24px;
+        transition: 0.3s;
+    }
+
+    .social-icons a:hover {
+        background: #61e9d4;
+    }
+
+    /* Bottom Links */
+
+    .footer-links {
+        display: flex;
+        justify-content: flex-end;
+        gap: 40px;
+        margin-top: 30px;
+    }
+
+    .footer-links a {
+        color: #fff;
+        font-size: 15px;
+        text-decoration: underline;
+    }
+
+    .footer-links a:hover {
+        color: #ddd;
+    }
+</style>
+<body>
+    <footer class="footer-cont">
+        <div class="footer-container">
+            <div class="row">
+                <div class="col-lg-5 col-md-10 col-sm-12">
+                    <div class="footer-left">
+                        <div class="logo">
+                            <img
+                                src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/publication/logo/f5b59dfe-59de-4cd6-b3d5-b26403de6e23/thumb_CareerKickstart_logo.png"
+                                alt="logo"
+                                width="13%"
+                            />
+                            <h2>Apna Blog</h2>
+                        </div>
+
+                        <p>
+                            Apna Blog is your go-to source to become a better
+                            software engineer and grow your tech career.
+                        </p>
+
+                        <p class="copyright">{today}© 2026 Apna Blog</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-2 col-sm-12 order-1">
+                    <div class="footer-center">
+                        <h3>Home</h3>
+                        <a href="https://instabyte.io/">Posts</a>
+                    </div>
+                </div>
+                <div class="col-lg-5 col-md-12 col-sm-12 order-5">
+                    <div class="footer-right">
+                        <div class="subscribe-box">
+                            <input
+                                type="email"
+                                placeholder="Enter Your Email"
+                            />
+                            <button>Subscribe</button>
+                        </div>
+
+                        <div class="social-icons">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+
+                        <div class="footer-links">
+                            <a href="#">Privacy policy</a>
+                            <a href="#">Terms of use</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
